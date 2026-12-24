@@ -1,0 +1,176 @@
+{
+  "info": {
+    "_postman_id": "d1cee9bb-e40f-47a7-826b-8f3467d26d19",
+    "name": "billing api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60953570",
+    "_collection_link": "https://go.postman.co/collection/60953570-d1cee9bb-e40f-47a7-826b-8f3467d26d19?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "trunk billing",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "aamir_demo_123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://192.168.1.8/custome_api_aamir/trunk_billing_api.php?action=summary&trunk=trunk_demo&from=2026-12-01 00:00:00&to=2026-12-31 23:59:59&rate_in=1.0&rate_out=1.5&rounding=ceil\n",
+          "protocol": "http",
+          "host": [
+            "192",
+            "168",
+            "1",
+            "8"
+          ],
+          "path": [
+            "custome_api_aamir",
+            "trunk_billing_api.php"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "summary"
+            },
+            {
+              "key": "trunk",
+              "value": "trunk_demo"
+            },
+            {
+              "key": "from",
+              "value": "2026-12-01 00:00:00"
+            },
+            {
+              "key": "to",
+              "value": "2026-12-31 23:59:59"
+            },
+            {
+              "key": "rate_in",
+              "value": "1.0"
+            },
+            {
+              "key": "rate_out",
+              "value": "1.5"
+            },
+            {
+              "key": "rounding",
+              "value": "ceil\n"
+            }
+          ]
+        },
+        "description": "This API (`GET /custome_api_aamir/trunk_billing_api.php`) calculates trunk-wise inbound and outbound call counts, billed minutes, and total billing amounts from `asteriskcdrdb.cdr`. It supports single trunk, multiple comma-separated trunks, and all-trunk queries with date-range filtering, minute rounding (`ceil` or `exact`), rate calculation, and paginated call details (`action=cdr`). All requests require `X-API-Key` header authentication.EndFragment"
+      },
+      "response": []
+    },
+    {
+      "name": "multi trunk summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "aamir_demo_123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://192.168.1.8/custome_api_aamir/bill_all_trunk.php?action=summary&trunk=trunk_demo,IAX2/to82&from=2026-12-01 00:00:00&to=2026-12-31 23:59:59&rate_in=1.0&rate_out=1.5&rounding=ceil",
+          "protocol": "http",
+          "host": [
+            "192",
+            "168",
+            "1",
+            "8"
+          ],
+          "path": [
+            "custome_api_aamir",
+            "bill_all_trunk.php"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "summary"
+            },
+            {
+              "key": "trunk",
+              "value": "trunk_demo,IAX2/to82"
+            },
+            {
+              "key": "from",
+              "value": "2026-12-01 00:00:00"
+            },
+            {
+              "key": "to",
+              "value": "2026-12-31 23:59:59"
+            },
+            {
+              "key": "rate_in",
+              "value": "1.0"
+            },
+            {
+              "key": "rate_out",
+              "value": "1.5"
+            },
+            {
+              "key": "rounding",
+              "value": "ceil"
+            }
+          ]
+        },
+        "description": "This API (`GET /custome_api_aamir/billing_api.php`) calculates trunk-wise inbound and outbound call counts, billed minutes, and total billing amounts from `asteriskcdrdb.cdr`. It supports single trunk, multiple comma-separated trunks, and all-trunk queries with date-range filtering, minute rounding (`ceil` or `exact`), rate calculation, and paginated call details (`action=cdr`). All requests require `X-API-Key` header authentication.EndFragment"
+      },
+      "response": []
+    },
+    {
+      "name": "Multi-trunk CDR",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "aamir_demo_123",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://192.168.1.8/custome_api_aamir/trunk_billing_api.php?action=cdr&trunk=trunk_demo,IAX2/to82&limit=50&offset=0",
+          "protocol": "http",
+          "host": [
+            "192",
+            "168",
+            "1",
+            "8"
+          ],
+          "path": [
+            "custome_api_aamir",
+            "trunk_billing_api.php"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "cdr"
+            },
+            {
+              "key": "trunk",
+              "value": "trunk_demo,IAX2/to82"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        },
+        "description": "This API (`GET /custome_api_aamir/trunk_billing_api.php`) calculates trunk-wise inbound and outbound call counts, billed minutes, and total billing amounts from `asteriskcdrdb.cdr`. It supports single trunk, multiple comma-separated trunks, and all-trunk queries with date-range filtering, minute rounding (`ceil` or `exact`), rate calculation, and paginated call details (`action=cdr`). All requests require `X-API-Key` header authentication.EndFragment"
+      },
+      "response": []
+    }
+  ]
+}
